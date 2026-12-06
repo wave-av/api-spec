@@ -6,6 +6,16 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### Security
+
+- **`spec-lint` / `sdk-types` Redocly plugin RCE** (`.github/workflows/foundation-gate.yml`) —
+  the required PR gates ran `@redocly/cli lint` and `openapi-typescript` over PR-head
+  `redocly.yaml`. Both tools `require()` `plugins:` entries at process start, so a fork PR
+  could execute attacker JavaScript on the GitHub-hosted runner without changing the
+  workflow file. Both jobs now run `scripts/ga/assert-no-redocly-plugins.mjs` *before*
+  those tools, and refuse any `plugins` key or JS `extends`. Distinct from the HTTP `$ref`
+  fetch hole in the same jobs (WAVE-43646).
+
 ### Removed
 
 - **Studio AI surface** (`openapi.yaml`) — deleted `GET /studio-ai/enhancements`
