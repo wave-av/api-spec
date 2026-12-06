@@ -6,6 +6,16 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### Security
+
+- **`spec-lint` / `sdk-types` CI SSRF** (`.github/workflows/foundation-gate.yml`) — the
+  required PR gates ran `@redocly/cli lint` and `openapi-typescript` over PR-head
+  `openapi.yaml`. Both tools resolve public-URL `$ref`s by default, so a fork PR could
+  make the GitHub-hosted runner fetch an attacker-chosen HTTP URL or local file. Both
+  jobs now run `scripts/ga/assert-no-external-refs.mjs` *before* those tools, and refuse
+  any `$ref` that is not a same-document `#/` pointer. Distinct from the oasdiff
+  `--allow-external-refs` hole in `breaking-change` (WAVE-39744).
+
 ### Removed
 
 - **Studio AI surface** (`openapi.yaml`) — deleted `GET /studio-ai/enhancements`
