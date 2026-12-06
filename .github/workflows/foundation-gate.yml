@@ -47,17 +47,23 @@ jobs:
       - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
         with:
           node-version: '22'
+      - name: Install js-yaml
+        # js-yaml is installed explicitly rather than leaned on transitively: `npx @redocly/cli`
+        # resolves in its own temp prefix, so nothing it depends on is importable from this repo.
+        # Pin matches package.json (4.3.2), not the older 4.1.0 this job used to install.
+        run: npm install --no-save --no-audit --no-fund --ignore-scripts js-yaml@4.3.2
+      - name: Refuse external $refs (CI SSRF)
+        # @redocly/cli lint follows public-URL $ref values by default. This job checks out
+        # PR HEAD, so a fork PR can put `$ref: http://...` (or a file:// / relative path) in
+        # openapi.yaml and make the runner fetch it. Distinct from WAVE-39744 (oasdiff in
+        # breaking-change). This preflight is offline and MUST run before redocly.
+        run: node scripts/ga/assert-no-external-refs.mjs openapi.yaml
       - name: Lint openapi.yaml (fail on errors)
         run: npx --yes @redocly/cli@2.40.0 lint openapi.yaml
       - name: Assert every internal $ref resolves
         # redocly catches structural problems; this catches a dangling '#/components/...' that
         # a hand-edit introduced. Cheap, and it is the other half of "the spec is loadable".
-        #
-        # js-yaml is installed explicitly rather than leaned on transitively: `npx @redocly/cli`
-        # resolves in its own temp prefix, so nothing it depends on is importable from this repo.
-        run: |
-          npm install --no-save --no-audit --no-fund js-yaml@4.1.0
-          node .github/scripts/assert-refs.mjs openapi.yaml
+        run: node .github/scripts/assert-refs.mjs openapi.yaml
 
   # The spec is the source of truth for every generated SDK and the CLI. These two gates make
   # sure the committed artifact stays honest:
@@ -75,7 +81,12 @@ jobs:
         with:
           node-version: '22'
       - name: Install tooling
-        run: npm install --no-save --no-audit --no-fund openapi-typescript@7.13.0
+        run: npm install --no-save --no-audit --no-fund openapi-typescript@7.13.0 js-yaml@4.3.2
+      - name: Refuse external $refs (CI SSRF)
+        # openapi-typescript bundles via Redocly's resolver and fetches public-URL $ref
+        # values by default. Same PR-HEAD threat as spec-lint; this preflight MUST run
+        # before the generator. Distinct from WAVE-39744 (oasdiff in breaking-change).
+        run: node scripts/ga/assert-no-external-refs.mjs openapi.yaml
       - name: Regenerate types and fail if the committed artifact drifted
         run: |
           npx openapi-typescript openapi.yaml -o generated/api-types.d.ts
