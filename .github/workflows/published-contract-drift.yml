@@ -104,7 +104,7 @@ jobs:
       - name: Install tooling
         # js-yaml is installed explicitly rather than leaned on transitively, for the same reason
         # foundation-gate.yml does it: nothing this repo depends on is otherwise importable here.
-        run: npm install --no-save --no-audit --no-fund js-yaml@4.1.0
+        run: npm install --no-save --no-audit --no-fund --ignore-scripts --registry=https://registry.npmjs.org js-yaml@4.1.0
       # The glob, not the directory: node's test-runner discovery skips dot-directories, so
       # `node --test .github/scripts/` finds nothing and exits non-zero on the path itself.
       - name: node --test
@@ -128,7 +128,7 @@ jobs:
         with:
           node-version: '22'
       - name: Install tooling
-        run: npm install --no-save --no-audit --no-fund js-yaml@4.1.0
+        run: npm install --no-save --no-audit --no-fund --ignore-scripts --registry=https://registry.npmjs.org js-yaml@4.1.0
 
       - name: Is contract-drift.json still a receipt for openapi.yaml?
         id: fresh
@@ -282,7 +282,7 @@ jobs:
         with:
           node-version: '22'
       - name: Install tooling
-        run: npm install --no-save --no-audit --no-fund js-yaml@4.1.0
+        run: npm install --no-save --no-audit --no-fund --ignore-scripts --registry=https://registry.npmjs.org js-yaml@4.1.0
 
       - name: Compare the published contract against openapi.yaml
         id: drift

@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### Security
+
+- Pin GitHub Actions `npm install` / `npx` to `https://registry.npmjs.org` (and
+  `--ignore-scripts` on installs) so a pull-request `.npmrc` cannot redirect those
+  fetches to an attacker registry.
+
 ### Removed
 
 - **Studio AI surface** (`openapi.yaml`) — deleted `GET /studio-ai/enhancements`

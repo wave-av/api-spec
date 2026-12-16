@@ -97,7 +97,7 @@ jobs:
         with:
           node-version: '22'
       - name: Install tooling
-        run: npm install --no-save --no-audit --no-fund --ignore-scripts js-yaml@4.1.0
+        run: npm install --no-save --no-audit --no-fund --ignore-scripts --registry=https://registry.npmjs.org js-yaml@4.1.0
 
       - name: Compare openapi.yaml and the published contract against the LIVE route surface
         id: drift
