@@ -64,7 +64,7 @@ jobs:
         # js-yaml is installed explicitly rather than leaned on transitively, matching the pattern
         # published-contract-drift.yml and foundation-gate.yml already use in this repo: no
         # node_modules is committed, so every workflow that needs a parser installs it itself.
-        run: npm install --no-save --no-audit --no-fund js-yaml@4.1.0
+        run: npm install --no-save --no-audit --no-fund --ignore-scripts --registry=https://registry.npmjs.org js-yaml@4.1.0
 
       - name: Verify a Go toolchain is available for the oasdiff fallback
         # ubuntu-latest ships Go preinstalled, which is what lets compat-001-check.mjs's
