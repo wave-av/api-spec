@@ -6,6 +6,15 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### Security
+
+- **content-policy `.rgignore` leak-gate bypass** (`scripts/public-repo-guard/content-policy.sh`) —
+  the required public-repo tree scan ran ripgrep with `--no-ignore-vcs`, which still
+  honors `.rgignore` and `.ignore`. A fork PR that added `.rgignore` with `*` skipped
+  every BLOCK rule (Stripe account IDs, Cloudflare account_ids, Tailscale CGNAT,
+  committed dotenv). The scanner now passes `--no-ignore`; documented exemptions
+  remain `.guardignore` and `# guard:allow`. Same class as WAVE-35194 on `wave-av/skills`.
+
 ### Removed
 
 - **Studio AI surface** (`openapi.yaml`) — deleted `GET /studio-ai/enhancements`
