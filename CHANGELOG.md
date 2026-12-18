@@ -6,6 +6,16 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### Security
+
+- **`skill-validate` Python import shadowing (CI RCE)** (`.github/workflows/_checks.yml`) —
+  the reusable `skill-validate` job checks out pull-request HEAD and runs
+  `python3 - <<'PY'` with `import yaml`. Python puts the working tree first on
+  `sys.path` for a stdin script, so a fork PR that adds `yaml.py` executes
+  attacker Python on the GitHub-hosted runner. The job now runs `python3 -P`
+  (and `PYTHONSAFEPATH=1`) for both `pip install` and the gate. Distinct from
+  WAVE-44828 (npm `.npmrc` registry redirect) and WAVE-43658 (Redocly plugins).
+
 ### Removed
 
 - **Studio AI surface** (`openapi.yaml`) — deleted `GET /studio-ai/enhancements`
