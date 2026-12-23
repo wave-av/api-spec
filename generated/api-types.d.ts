@@ -746,7 +746,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Clone a voice from audio samples */
+        /**
+         * Clone a voice from audio samples (currently unavailable, returns 403)
+         * @description Currently unavailable: every authorized call returns 403 VOICE_CLONE_CONSENT_REQUIRED. No voice is created. WAVE cannot yet record the voice owner's consent, so cloning is turned off for every account and no request field changes that. Stock voices still work: list them with `GET /voice/voices` and speak with `POST /voice/generate`. The request body and the 201 response are kept so that existing clients keep compiling.
+         */
         post: operations["cloneVoice"];
         delete?: never;
         options?: never;
@@ -7825,6 +7828,7 @@ export interface operations {
     listVoices: {
         parameters: {
             query?: {
+                /** @description Filter by category. `cloned` currently matches no voices, because only shared voices are listed. */
                 category?: "premade" | "cloned" | "professional";
                 language?: string;
             };
@@ -7889,13 +7893,23 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Voice cloned */
+            /** @description Voice cloned. Not returned while cloning is unavailable. */
             201: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
                     "application/json": components["schemas"]["Voice"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            /** @description VOICE_CLONE_CONSENT_REQUIRED: voice cloning is currently unavailable. No voice was created. A key without the scope or entitlement for this operation also gets a 403, with a different `error.code`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
                 };
             };
         };

@@ -57,7 +57,7 @@ tags:
   - name: Clips
     description: AI-powered highlight detection and clip management
   - name: Voice
-    description: Text-to-speech synthesis and voice cloning
+    description: Text-to-speech synthesis. Voice cloning is currently unavailable.
   - name: Captions
     description: Auto-captioning and multi-language translation
   - name: Chapters
@@ -2547,6 +2547,9 @@ paths:
           schema:
             type: string
             enum: [premade, cloned, professional]
+          description: >-
+            Filter by category. `cloned` currently matches no voices, because only shared voices are
+            listed.
         - name: language
           in: query
           schema:
@@ -2606,8 +2609,15 @@ paths:
   /voice/clone:
     post:
       tags: [Voice]
-      summary: Clone a voice from audio samples
+      summary: Clone a voice from audio samples (currently unavailable, returns 403)
       operationId: cloneVoice
+      x-status: unavailable
+      description: >-
+        Currently unavailable: every authorized call returns 403 VOICE_CLONE_CONSENT_REQUIRED. No voice
+        is created. WAVE cannot yet record the voice owner's consent, so cloning
+        is turned off for every account and no request field changes that. Stock voices still work: list
+        them with `GET /voice/voices` and speak with `POST /voice/generate`. The request body and the
+        201 response are kept so that existing clients keep compiling.
       requestBody:
         required: true
         content:
@@ -2616,11 +2626,22 @@ paths:
               $ref: '#/components/schemas/VoiceCloneRequest'
       responses:
         '201':
-          description: Voice cloned
+          description: Voice cloned. Not returned while cloning is unavailable.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Voice'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: >-
+            VOICE_CLONE_CONSENT_REQUIRED: voice cloning is currently unavailable. No voice was created.
+            A key without the scope or entitlement for this operation also gets a 403, with a different
+            `error.code`.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
 
   # Captions API
   /captions:
