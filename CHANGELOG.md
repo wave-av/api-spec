@@ -6,6 +6,15 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### Changed
+
+- **Voice cloning is marked unavailable** (`openapi.yaml`): `POST /voice/clone` (`cloneVoice`) now
+  carries `x-status: unavailable` and documents what the service does today, which is to refuse every
+  authorized call with 403 `VOICE_CLONE_CONSENT_REQUIRED`. The operation, its request body and its 201
+  response stay, so generated clients keep the same methods and types. The `Voice` tag no longer
+  offers cloning, and the `category` filter on `GET /voice/voices` says that `cloned` currently
+  matches no voices. `generated/api-types.d.ts` regenerated.
+
 ### Removed
 
 - **Studio AI surface** (`openapi.yaml`) — deleted `GET /studio-ai/enhancements`
