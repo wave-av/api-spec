@@ -1,7 +1,7 @@
 name: gam-auto-merge
 
 # Governed Autonomous Merge (GAM) — PUBLIC-REPO edition (IGV-D-028). Installed from
-# claude-workstation `governance/templates/public-auto-merge.yml` by `rollout-public-gam.mjs`;
+# the internal `governance/templates/public-auto-merge.yml` by `rollout-public-gam.mjs`;
 # edit the template, not this copy. Design, gates and receipts: governance/docs/IGV-D-028-public-merge-path.md.
 # Merge authority lives HERE, acting as the `wave-av-agent` App; the agent's only merge action is
 # the `autonomy:auto-merge` label. Inert until AUTONOMY_ENABLED == '1' AND the WAVE_AGENT_* secrets

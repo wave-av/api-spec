@@ -1,9 +1,9 @@
 # foundation-gate.yml — calls the INLINED checks at ./.github/workflows/_checks.yml.
 #
-# WHY INLINED: this repo is PUBLIC; wave-av/wave-foundation is PRIVATE. GitHub Actions does
+# WHY INLINED: this repo is PUBLIC; the shared checks repo is PRIVATE. GitHub Actions does
 # NOT permit a public repo to consume a private repo's reusable workflow — the call fails in
 # 0s with 0 jobs (workflow_run never starts). `_checks.yml` mirrors
-# wave-foundation/.github/workflows/checks.yml@v1. Keep them in sync on every v1.x bump (no
+# the shared checks.yml@v1. Keep them in sync on every v1.x bump (no
 # consume-not-copy here; the consume path is structurally impossible for a public repo).
 #
 # Required check name ("gate / checks") resolves from the outer job "gate" + the inner job

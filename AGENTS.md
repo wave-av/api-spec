@@ -1,6 +1,6 @@
 # AGENTS.md — wave-av/api-spec
 
-Agent contract for this repo. Inherits the org default (<https://github.com/wave-av/.github/blob/main/AGENTS.md>) and the [repo-governance standard](https://github.com/wave-av/wave-foundation/blob/master/frameworks/repo-governance/governance-matrix.md).
+Agent contract for this repo. Inherits the org default (<https://github.com/wave-av/.github/blob/main/AGENTS.md>) and the org's internal repo-governance standard.
 
 ## Build and test
 

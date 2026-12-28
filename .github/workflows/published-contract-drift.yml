@@ -17,7 +17,7 @@
 #   every author — it is authors changing the spec, which is exactly who should be told that the
 #   operation they are adding is already live, or that the one they are marking draft is already
 #   being billed for. A gateway outage on such a PR yields exit 1 (UNKNOWN) and goes red, which is
-#   deliberate and follows the fleet precedent (claude-workstation#4340): "could not measure" maps
+#   deliberate and follows the fleet precedent: "could not measure" maps
 #   to conclusion `failure`, never success/neutral/skipped, because only those three satisfy a
 #   required check. UNKNOWN IS NOT A PASS, and a spec PR merged blind is worse than a spec PR held.
 #
@@ -36,7 +36,7 @@
 # the default branch, so it goes red and files the same one-tracking-issue way `drift` does.
 #
 # WHY THIS IS A NEW FILE AND NOT A JOB IN foundation-gate.yml: foundation-gate.yml mirrors
-# wave-foundation's checks.yml and is contended by several in-flight branches. A gate that is
+# the shared checks.yml and is contended by several in-flight branches. A gate that is
 # specific to this repo's own published artifact does not belong inside the mirrored file.
 #
 # ON EXIT 2 (drift) the job files or updates ONE tracking issue, matched by exact title so repeated
