@@ -2,7 +2,7 @@ name: foundation checks
 
 # Reusable cross-project gate (the executable half of the shared baseline). Any WAVE repo runs the same
 # secret-scan + file-size gate by calling this:
-#   jobs: { gate: { uses: ./.github/workflows/_checks.yml } }
+#   jobs: { gate: { uses: wave-av/<shared-checks-repo>/.github/workflows/checks.yml@master } }
 # One source of truth -> update here, every repo inherits it (no copying = no drift).
 on:
   workflow_call:
