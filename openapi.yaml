@@ -719,7 +719,7 @@ tags:
       skills index; the request/response shape is not yet published (draft).
   - name: Wave Console
     description: >-
-      WAVE wave-console API — priced capability surface documented from the live gateway
+      WAVE Console API — priced capability surface documented from the live gateway
       skills index; the request/response shape is not yet published (draft).
   - name: Wave Node
     description: >-
@@ -10724,7 +10724,7 @@ paths:
     post:
       tags: [Wave Console]
       operationId: waveConsole
-      summary: WAVE wave-console API
+      summary: WAVE Console API
       x-schema-status: draft
       x-skill-url: https://gateway.wave.online/.well-known/wave-skills/wave-console.json
       description: >
@@ -10740,7 +10740,7 @@ paths:
         network: base
         atomicAmount: "1000"
         asset: "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
-        x-price-note: Observed live via an unauthenticated x402 402 challenge on wave-console; a flat per-call gate, not necessarily the metered rate.
+        x-price-note: Observed live via an unauthenticated x402 402 challenge on this route; a flat per-call gate, not necessarily the metered rate.
       security:
         - bearerWithScopes: [wave-console:write]
       requestBody:
@@ -11425,7 +11425,7 @@ components:
             visual-qa:write: Grants the visual-qa capability.
             vod:write: Grants the vod capability.
             volumetric:write: Grants the volumetric capability.
-            wave-console:write: Grants the wave-console capability.
+            wave-console:write: Grants the WAVE Console capability.
             wave-node:write: Grants the wave-node capability.
             wave-sdk:write: Grants the wave-sdk capability.
             wave-tokens:write: Grants the wave-tokens capability.

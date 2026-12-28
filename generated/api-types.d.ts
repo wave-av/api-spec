@@ -4397,7 +4397,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * WAVE wave-console API
+         * WAVE Console API
          * @description Generated from the live gateway skills index (not yet hand-documented). The route is confirmed live at the gateway; the request/response shape below is a draft placeholder (`additionalProperties: true`) pending the product team's schema. Method is POST, inferred from the `wave-console:write` scope; the gateway's paywall is a flat per-product gate, so other verbs may also be live.
          */
         post: operations["waveConsole"];
