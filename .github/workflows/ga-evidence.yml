@@ -1,7 +1,7 @@
 # ga-evidence.yml — GA-evidence PRODUCER for wave-av/api-spec (CONTRACT-001 + COMPAT-001).
 #
-# Part of the Instinct external GA validator epic (internal control repo,
-# governance/plans/instinct-ga-validator/E1-HANDSHAKE.md, P2 row 3). wave-av/sdks is, as of this
+# Part of the Instinct external GA validator epic (internal control repo).
+# wave-av/sdks is, as of this
 # workflow, the only repo that emits a schema-shaped ga-evidence.json for the WAVE GA readiness
 # gate — see its scripts/ga/registry-cleanroom.mjs and .github/workflows/registry-cleanroom.yml,
 # which this workflow mirrors action-for-action (same checkout / setup-node / upload-artifact
