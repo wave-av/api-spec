@@ -191,7 +191,7 @@ See `well-known-keys.md` for the full endpoint specification.
 
 ## 6. Notes for Implementors
 
-- The ingest layer (`wave-trace-ingest`) is **fail-soft**: a malformed attestation
+- The ingest layer is **fail-soft**: a malformed attestation
   causes the attestation to be dropped while the containing OTLP span is still stored.
   Verifiers that run post-ingest MUST NOT assume all stored attestations are valid.
 - The `wave.attestation` OTLP attribute is a **JSON string** (not a nested object).

@@ -1,19 +1,17 @@
 # ga-evidence.yml — GA-evidence PRODUCER for wave-av/api-spec (CONTRACT-001 + COMPAT-001).
 #
-# Part of the Instinct external GA validator epic (control repo wave-av/claude-workstation,
-# governance/plans/instinct-ga-validator/E1-HANDSHAKE.md, P2 row 3). wave-av/sdks is, as of this
-# workflow, the only repo that emits a schema-shaped ga-evidence.json for the WAVE GA readiness
+# Part of the Instinct external GA validator epic (internal control repo).
+# wave-av/sdks is, as of this workflow, the only repo that emits a schema-shaped ga-evidence.json for the WAVE GA readiness
 # gate — see its scripts/ga/registry-cleanroom.mjs and .github/workflows/registry-cleanroom.yml,
 # which this workflow mirrors action-for-action (same checkout / setup-node / upload-artifact
 # pins, same fail-loud Enforce step). This repo owns CONTRACT-001 and COMPAT-001, the two
-# platform-scoped criteria in governance/ga-gate/spec/WAVE-GA-gate-spec-v1.0.0.json that name
+# platform-scoped criteria in the internal gate spec that name
 # `api-spec` in owning_surface_or_repo_class.
 #
 # WHAT THIS DOES NOT DO: it uploads the evidence document as a build artifact
-# (`ga-evidence-api-spec`). It does NOT open a PR into claude-workstation's
-# governance/ga-gate/evidence/incoming/ — that intake is a separate, credential-gated cross-repo
-# step (see that directory's README: "the owning repo's own CI ... opens a PR to this repo"), and
-# this repo carries no write credential to claude-workstation. Wiring that hand-off is a distinct,
+# (`ga-evidence-api-spec`). It does NOT open a PR into the control repo's
+# evidence intake — that is a separate, credential-gated cross-repo step, and
+# this repo carries no write credential to the control repo. Wiring that hand-off is a distinct,
 # future change.
 #
 # PR CONTRACT: on `pull_request`, exit 1 (a live criterion failed) is a `::warning`, not a job

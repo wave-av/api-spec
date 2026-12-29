@@ -7,8 +7,8 @@
  * (compat-001-check.mjs) — and writes:
  *   ga-out/ga-report.json                          full detail: every sub-check, both raw runs
  *   ga-out/wave-av__api-spec.ga-evidence.json       the schema-shaped document, ready to drop into
- *                                                   governance/ga-gate/evidence/incoming/ in
- *                                                   claude-workstation (a separate, credential-
+ *                                                   the control repo's evidence intake
+ *                                                   (a separate, credential-
  *                                                   gated cross-repo step — not done by this repo)
  *
  * STATUS RULES — computed, never hardcoded (see each check module for what it actually verifies):
