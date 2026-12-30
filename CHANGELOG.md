@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### Security
+
+- Clear `node-options` on every GitHub Actions `npx` invocation so a pull-request
+  `.npmrc` cannot `--require` attacker JavaScript into the runner node process.
+  Distinct from the registry pin (WAVE-44828): `--registry` and `--ignore-scripts`
+  do not stop this.
+
 ### Changed
 
 - **Voice cloning is marked unavailable** (`openapi.yaml`): `POST /voice/clone` (`cloneVoice`) now

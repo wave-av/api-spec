@@ -48,7 +48,10 @@ jobs:
         with:
           node-version: '22'
       - name: Lint openapi.yaml (fail on errors)
-        run: npx --yes @redocly/cli@2.40.0 lint openapi.yaml
+        # --node-options="" is CLI-priority and overrides a fork PR's project
+        # .npmrc `node-options=--require …` (CI RCE). Distinct from pinning
+        # --registry (WAVE-44828): that flag does not clear node-options.
+        run: npx --yes --node-options="" @redocly/cli@2.40.0 lint openapi.yaml
       - name: Assert every internal $ref resolves
         # redocly catches structural problems; this catches a dangling '#/components/...' that
         # a hand-edit introduced. Cheap, and it is the other half of "the spec is loadable".
@@ -78,7 +81,7 @@ jobs:
         run: npm install --no-save --no-audit --no-fund openapi-typescript@7.13.0
       - name: Regenerate types and fail if the committed artifact drifted
         run: |
-          npx openapi-typescript openapi.yaml -o generated/api-types.d.ts
+          npx --node-options="" openapi-typescript openapi.yaml -o generated/api-types.d.ts
           git diff --exit-code -- generated/api-types.d.ts
       - name: Confirm the committed artifact is present and non-empty
         run: test -s generated/api-types.d.ts
