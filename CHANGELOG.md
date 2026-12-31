@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### Security
+
+- **PR-path npm/npx ignore a checkout `.npmrc` proxy** (`.github/workflows/{foundation-gate,published-contract-drift,ga-evidence,live-route-drift}.yml`): every `npm install` / `npx` now passes `--https-proxy=false --proxy=false`. A fork PR that only adds `https-proxy=` / `proxy=` can no longer MITM those installs. `--registry` (WAVE-44828) and `--node-options=""` (WAVE-46524) do not clear a project proxy. Mutation-proof tests: `scripts/ga/ci-npm-https-proxy.test.mjs`.
+
 ### Changed
 
 - **Voice cloning is marked unavailable** (`openapi.yaml`): `POST /voice/clone` (`cloneVoice`) now
